@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Student Result</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div class="card">
+<h2>📊 Student Result</h2>
+<div id="output"></div>
+<div class="progress">
+<div id="bar"></div>
+</div>
+<canvas id="chart"></canvas>
+</div>
+<script>
+let data = JSON.parse(localStorage.getItem("resultData"))
+let total = data.s1 + data.s2 + data.s3 + data.s4 + data.s5
+let avg = total / 5
+let grade
+if(avg >= 80){
+grade = "A"
+}
+else if(avg >= 60){
+grade = "B"
+}
+else if(avg >= 40){
+grade = "C"
+}
+else{
+grade = "Fail"
+}
+document.getElementById("output").innerHTML =
+"Name: " + data.name +
+"<br>Total Marks: " + total +
+"<br>Average: " + avg +
+"<br>Grade: " + grade
+document.getElementById("bar").style.width = avg + "%"
+let ctx = document.getElementById("chart")
+new Chart(ctx,{
+type:'bar',
+data:{
+labels:["Subject1","Subject2","Subject3","Subject4","Subject5"],
+datasets:[{
+label:'Marks',
+data:[data.s1,data.s2,data.s3,data.s4,data.s5]
+}]
+}
+})
+</script>
+</body>
+</html>
